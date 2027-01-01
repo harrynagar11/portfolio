@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harry Nagar | Aspiring Data Analyst</title>
+<meta name="description" content="Data analyst portfolio of Harry Nagar: SQL, Power BI and a retail customer segmentation case study.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" aria-hidden="true"><b>HARRY NAGAR</b><i></i></div>
+<div id="progress"></div><div id="light"></div><div id="cursor"></div>
+<header>
+  <a href="#top" class="logo">HN</a>
+  <nav><a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#projects">Project</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <button id="motion" aria-pressed="false">Reduce motion</button>
+</header>
+<main id="top">
+<section class="hero">
+  <canvas id="cloud" role="img" aria-label="3D cloud of customer segments from the retail project"></canvas>
+  <div class="heroText">
+    <h1 data-text="HARRY NAGAR">HARRY NAGAR</h1>
+    <h2>ASPIRING DATA ANALYST</h2>
+    <p>BCA student in Ahmedabad and Google Data Analytics certificate holder. Seeking a Data Analyst internship.</p>
+    <div class="actions">
+      <a class="btn solid" href="#profile">Explore My Profile</a>
+      <a class="btn" href="#projects">View My Projects</a>
+      <a class="btn" href="assets/Harry_Nagar_Resume.pdf" download>Download Resume</a>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+    <p class="quick"><a href="mailto:harrynagar11@gmail.com">harrynagar11@gmail.com</a> <a href="https://github.com/harrynagar11" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/harry-nagar11" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+  <p class="legend" id="legend">Each dot is about 10 customers from my retail analysis. Hover a segment.</p>
+</section>
+
+<section id="profile">
+  <h2>From raw rows to decisions</h2>
+  <img id="photo" src="assets/profile.jpg" alt="Harry Nagar" onerror="this.remove()">
+  <ol class="pipe">
+    <li><h3>Study</h3><p>Bachelor of Computer Applications at LJ University, currently in 4th semester.</p></li>
+    <li><h3>Train</h3><p>Completed the Google Data Analytics Professional Certificate on Coursera.</p></li>
+    <li><h3>Build</h3><p>Cleaned, analysed and visualised retail transactions with SQL and Power BI.</p></li>
+    <li><h3>Next</h3><p>A Data Analyst internship: data preparation, reporting and business analysis.</p></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>Skill tree</h2>
+  <p>Select a node to see what I have actually worked with.</p>
+  <div class="tree">
+    <div class="branch"><h3>Query and analyse</h3>
+      <button data-info="Basic queries, filtering, joins, data type conversion, CTEs and data cleaning.">SQL</button>
+      <button data-info="Data handling, formulas and analysis; comfortable working independently.">Microsoft Excel</button>
+      <button data-info="Data analysis fundamentals; working with analysis libraries.">Python</button></div>
+    <div class="branch"><h3>Visualise</h3>
+      <button data-info="Interactive dashboards, KPI cards, slicers and customer segmentation visuals.">Power BI</button>
+      <button data-info="Data visualizations and dashboards.">Tableau</button></div>
+    <div class="branch"><h3>Programming and web</h3>
+      <button data-info="Programming fundamentals and basic concepts.">C++</button>
+      <button data-info="Programming fundamentals and basic concepts.">Java</button>
+      <button data-info="Basic webpage structure, forms, tables and HTML tags.">HTML</button></div>
+  </div>
+  <output id="info" aria-live="polite">SQL: Basic queries, filtering, joins, data type conversion, CTEs and data cleaning.</output>
+  <p class="core">Foundations: classes, objects, inheritance, polymorphism, arrays, linked lists, stacks, queues, basic sorting and searching.</p>
+</section>
+
+<section id="projects">
+  <h2>Mission: Retail Sales &amp; Customer Segmentation Analysis</h2>
+  <p>Retail transactions from 2009–2011, cleaned in SQL Server and turned into a four-page Power BI report.</p>
+  <dl class="kpis"><div><dt>Customers</dt><dd data-n="5881">5,881</dd></div><div><dt>Revenue ($ million, approx.)</dt><dd data-n="17">17</dd></div><div><dt>Churned %</dt><dd data-n="53">53</dd></div></dl>
+  <div class="tabs" role="group" aria-label="Case study stages">
+    <button aria-pressed="true" data-tab="t1">Problem</button><button aria-pressed="false" data-tab="t2">Cleaning and SQL</button><button aria-pressed="false" data-tab="t3">Segments</button><button aria-pressed="false" data-tab="t4">Findings</button><button aria-pressed="false" data-tab="t5">Recommendations</button>
+  </div>
+  <div class="panel" id="t1"><p>Which customers drive revenue, which are slipping away, and where are they? The goal was to understand sales performance and customer behaviour using recency, frequency and monetary value (RFM).</p><p><b>Tools:</b> Microsoft SQL Server, SQL, Power BI, Excel.</p></div>
+  <div class="panel" id="t2" hidden><ul><li>Combined two periods of data with <code>UNION ALL</code>.</li><li>Converted date and price fields with <code>TRY_CONVERT</code>; handled blanks with <code>COALESCE</code>.</li><li>Checked missing customer IDs, invalid quantities, missing descriptions and duplicates.</li><li>Removed duplicate transactions with CTEs and <code>ROW_NUMBER()</code>.</li></ul></div>
+  <div class="panel" id="t3" hidden><div class="tabs"><button aria-pressed="true" data-metric="c">Customers</button><button aria-pressed="false" data-metric="r">Revenue ($M)</button></div><div id="bars"></div></div>
+  <div class="panel" id="t4" hidden><ul><li>Champions bring about $11.8M, roughly 68% of revenue.</li><li>Lost is the largest segment (1,524), then Loyal (1,416) and Champions (1,291).</li><li>The United Kingdom leads with 5,353 customers and about $14.39M.</li><li>Quarterly churn reads 49.7% in Q1 and 35.2% in Q4. Later quarters have had less time to register inactivity, so this needs checking before calling it an improvement.</li></ul></div>
+  <div class="panel" id="t5" hidden><ul><li>Reward Champions with loyalty offers.</li><li>Run targeted win-back campaigns for Lost customers.</li><li>Investigate inactivity and monitor churn each quarter.</li><li>Keep UK relationships strong while exploring other countries.</li></ul></div>
+  <div class="gallery">
+    <button><img src="assets/Business_Overview_Customers.png" alt="Business overview: customers" loading="lazy"><span>Customer overview</span></button>
+    <button><img src="assets/Business_Overview_Revenue.png" alt="Business overview: revenue" loading="lazy"><span>Revenue overview</span></button>
+    <button><img src="assets/RFM_Analysis_Country.png" alt="RFM analysis by country" loading="lazy"><span>RFM by country</span></button>
+    <button><img src="assets/RFM_Analysis_Segment.png" alt="RFM analysis by segment" loading="lazy"><span>RFM by segment</span></button>
+  </div>
+  <a class="btn solid" href="https://github.com/harrynagar11/retail-sales-customer-analysis" target="_blank" rel="noopener">Open GitHub repository</a>
+  <dialog id="zoom"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+</section>
+
+<section id="education">
+  <h2>Achievements</h2>
+  <ul class="time">
+    <li><h3>Bachelor of Computer Applications (BCA)</h3><p>LJ University, Ahmedabad. Currently pursuing, 4th semester.</p></li>
+    <li><h3>Google Data Analytics Professional Certificate</h3><p>Coursera. <a href="https://coursera.org/share/49df4317678e74bb656c881883082286" target="_blank" rel="noopener">View certificate</a></p></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Start a conversation</h2>
+  <p>Ahmedabad, Gujarat, India</p>
+  <div class="actions">
+    <a class="btn solid" href="mailto:harrynagar11@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/harry-nagar11" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/harrynagar11" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="assets/Harry_Nagar_Resume.pdf" download>Download Resume</a>
+  </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
