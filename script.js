@@ -99,3 +99,39 @@ bars('c');
 const press = b => [...b.parentElement.children].forEach(x => x.setAttribute('aria-pressed', x === b));
 $$('[data-tab]').forEach(b => b.onclick = () => { press(b); $$('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab); });
 $$('[data-metric]').forEach(b => b.onclick = () => { press(b); bars(b.dataset.metric); });
+
+
+// Portfolio dashboard image zoom functionality
+document.addEventListener("DOMContentLoaded", function () {
+
+    const gallery = document.querySelector(".gallery");
+    const zoomDialog = document.getElementById("zoom");
+    const zoomImage = zoomDialog
+        ? zoomDialog.querySelector("img")
+        : null;
+
+    if (!gallery || !zoomDialog || !zoomImage) {
+        console.error("Gallery or zoom dialog not found.");
+        return;
+    }
+
+    gallery.querySelectorAll("button").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const image = button.querySelector("img");
+
+            if (!image) return;
+
+            zoomImage.src = image.src;
+            zoomImage.alt = image.alt;
+
+            if (!zoomDialog.open) {
+                zoomDialog.showModal();
+            }
+
+        });
+
+    });
+
+});
